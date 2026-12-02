@@ -62,8 +62,9 @@ Verified against a live Merkury Smart account:
 | Device | Model | Control |
 | ------ | ----- | ------- |
 | Smart plug | **MI-WW134-199W-B** | On/off via cloud `powerStateOn` |
+| Light strip (indoor) | **MI-EW0200-999W** | On/off switch (light entity), Restart button |
 
-Storefront SKU for the same plug family is **`MI-WW134-199W`** (1-pack; also **`MI-WW334-199W`** / **`MI-WW434-199W`** multi-packs) — see [Compatibility](#compatibility). Other Merkury / Geeni plugs, bulbs, and strips on the same Pepper cloud should discover automatically if they appear in the Merkury Smart app. Brightness/color control is planned; on/off works today for switches.
+Storefront SKU for the same plug family is **`MI-WW134-199W`** (1-pack; also **`MI-WW334-199W`** / **`MI-WW434-199W`** multi-packs) — see [Compatibility](#compatibility). The strip above is listed there under storefront SKU **`MI-EW020-999W`**. Other Merkury / Geeni plugs, bulbs, and strips on the same Pepper cloud should discover automatically if they appear in the Merkury Smart app. Brightness/color control is planned; on/off works today for switches and lights.
 
 ## Compatibility
 
