@@ -8,12 +8,9 @@ from homeassistant.components.light import ColorMode, LightEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.util import color as color_util
 
 from .config_flow import async_get_device_entries
 from .const import (
-    BRIGHTNESS_MAX,
-    BRIGHTNESS_MIN,
     CONF_DEVICE_CLASS,
     CONF_DEVICE_ID,
     CONF_MODEL,
@@ -49,11 +46,15 @@ async def async_setup_entry(
 
 
 class MerkuryLight(MerkuryEntity, LightEntity):
-    """Representation of a Merkury smart bulb or strip."""
+    """Representation of a Merkury smart bulb or strip.
 
-    _attr_supported_color_modes = {ColorMode.BRIGHTNESS, ColorMode.COLOR_TEMP}
-    _attr_min_mireds = 153
-    _attr_max_mireds = 500
+    Only on/off is implemented today. Home Assistant rejects combining
+    ColorMode.BRIGHTNESS with ColorMode.COLOR_TEMP, which previously
+    prevented the light entity from being added (users only saw Restart).
+    """
+
+    _attr_supported_color_modes = {ColorMode.ONOFF}
+    _attr_color_mode = ColorMode.ONOFF
 
     def __init__(
         self,
@@ -73,28 +74,8 @@ class MerkuryLight(MerkuryEntity, LightEntity):
         return bool(power) if power is not None else False
 
     @property
-    def brightness(self) -> int | None:
-        raw = self.device_state.get("brightness")
-        if raw is None:
-            return None
-        return color_util.value_to_brightness((BRIGHTNESS_MIN, BRIGHTNESS_MAX), int(raw))
-
-    @property
     def color_mode(self) -> ColorMode | None:
-        if not self.is_on:
-            return None
-        if self.device_state.get("color_temp") is not None:
-            return ColorMode.COLOR_TEMP
-        if self.brightness is not None:
-            return ColorMode.BRIGHTNESS
-        return ColorMode.BRIGHTNESS
-
-    @property
-    def color_temp(self) -> int | None:
-        raw = self.device_state.get("color_temp")
-        if raw is None:
-            return None
-        return int(raw)
+        return ColorMode.ONOFF if self.is_on else None
 
     @property
     def available(self) -> bool:
