@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-01
+
 ### Changed
 
-- README install docs now cover Home Assistant Marketplace (custom repository + install flow), keep HACS for pre-2026.11, and use Marketplace exclude markers so install badges/steps stay off the in-app Marketplace page.
+- README install docs cover Home Assistant Marketplace (custom repository + install flow), keep HACS for pre-2026.11, and use Marketplace exclude markers so install badges/steps stay off the in-app Marketplace page.
+- My Home Assistant badges labeled as **1. Install this repository** and **2. Add the integration** (one install badge that works on Marketplace and HACS).
 
 ### Fixed
 

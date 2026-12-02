@@ -26,16 +26,18 @@
 </p>
 
 <!-- ha-marketplace:exclude-start -->
-<p align="center">
-  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=AKASGamingYT&amp;repository=merkury-smart-home-assistant&amp;category=integration">
-    <img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open this repository in the Home Assistant Marketplace" />
-  </a>
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=AKASGamingYT&amp;repository=merkury-smart-home-assistant&amp;category=integration">
-    <img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open this repository in HACS or the Marketplace" />
-  </a>
-  <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=merkury_smart">
-    <img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Add Merkury Smart in Home Assistant" />
-  </a>
+<p align="center"><strong>1. Install this repository</strong><br />
+<em>Opens Marketplace on Home Assistant 2026.11+ · opens HACS on older versions</em><br />
+<a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=AKASGamingYT&amp;repository=merkury-smart-home-assistant&amp;category=integration">
+  <img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Install Merkury Smart from Marketplace or HACS" />
+</a>
+</p>
+
+<p align="center"><strong>2. Add the integration</strong><br />
+<em>Use after the repository is installed — starts the Merkury Smart login flow</em><br />
+<a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=merkury_smart">
+  <img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Add Merkury Smart integration in Home Assistant" />
+</a>
 </p>
 <!-- ha-marketplace:exclude-end -->
 
@@ -159,7 +161,7 @@ A first install of this config-flow integration loads without a restart. After a
 3. Search **Merkury Smart**, install, and **restart Home Assistant**
 4. Continue from step 4 under Option A
 
-The [HACS repository badge](https://my.home-assistant.io/redirect/hacs_repository/?owner=AKASGamingYT&repository=merkury-smart-home-assistant&category=integration) opens HACS on older Home Assistant, and the Marketplace on 2026.11+.
+The install badge at the top of this README opens HACS on older Home Assistant, and the Marketplace on 2026.11+.
 
 ### Option C — Manual copy
 
@@ -176,7 +178,7 @@ The [HACS repository badge](https://my.home-assistant.io/redirect/hacs_repositor
 
 Home Assistant installs `httpx[http2]` automatically from `manifest.json` on first load.
 
-Versions come from [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases). The release tag (e.g. `v0.4.4`) matches `version` in `custom_components/merkury_smart/manifest.json` (without the `v` prefix).
+Versions come from [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases). The release tag (e.g. `v0.4.5`) matches `version` in `custom_components/merkury_smart/manifest.json` (without the `v` prefix).
 
 **Icons:** After install, icons come from `custom_components/merkury_smart/brand/`. See [docs/BRANDING.md](docs/BRANDING.md) if a store/list view still shows a placeholder.
 <!-- ha-marketplace:exclude-end -->
@@ -211,8 +213,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PEPPER_CLOUD_API.md](
 
 | What | Where |
 | ---- | ----- |
-| Human-facing version | [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases) (`v0.4.4`, …) |
-| Home Assistant / Marketplace / HACS | `custom_components/merkury_smart/manifest.json` → `"version": "0.4.4"` (no `v`) |
+| Human-facing version | [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases) (`v0.4.5`, …) |
+| Home Assistant / Marketplace / HACS | `custom_components/merkury_smart/manifest.json` → `"version": "0.4.5"` (no `v`) |
 | Updates card in HA | Shown when Marketplace or HACS finds a newer **release** |
 
 New versions are published as **GitHub Releases** (not tags alone). Pushing a tag matching `manifest.json` triggers the [release workflow](.github/workflows/release.yml), which publishes the matching section from [CHANGELOG.md](CHANGELOG.md) as the release notes.
