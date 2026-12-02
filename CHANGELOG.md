@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- README install docs now cover Home Assistant Marketplace (custom repository + install flow), keep HACS for pre-2026.11, and use Marketplace exclude markers so install badges/steps stay off the in-app Marketplace page.
+
 ### Fixed
 
 - Light entities no longer fail Home Assistant validation with `invalid supported color modes {brightness, color_temp}`. Modes are set to on/off only until brightness/color control is implemented, so strips/bulbs (e.g. MI-EW020-999W) show a working light switch instead of only Restart.

@@ -25,6 +25,20 @@
   Powered by the <a href="https://pepperos.io">Pepper OS</a> cloud (<code>api.pepperos.io</code>) — same backend as <strong>Geeni</strong> and other Pepper brands.
 </p>
 
+<!-- ha-marketplace:exclude-start -->
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=AKASGamingYT&amp;repository=merkury-smart-home-assistant&amp;category=integration">
+    <img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open this repository in the Home Assistant Marketplace" />
+  </a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=AKASGamingYT&amp;repository=merkury-smart-home-assistant&amp;category=integration">
+    <img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open this repository in HACS or the Marketplace" />
+  </a>
+  <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=merkury_smart">
+    <img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Add Merkury Smart in Home Assistant" />
+  </a>
+</p>
+<!-- ha-marketplace:exclude-end -->
+
 ---
 
 ## Why this exists
@@ -119,23 +133,35 @@ Anything that appears in the Merkury Smart or Geeni app under the same Pepper OS
 
 
 
+<!-- ha-marketplace:exclude-start -->
 ## Install in Home Assistant
 
-Requires **Home Assistant 2024.1+** (brand icons in the UI need **2026.3+** — see [docs/BRANDING.md](docs/BRANDING.md)).
+Requires **Home Assistant 2024.1+** (brand icons need **2026.3+** — see [docs/BRANDING.md](docs/BRANDING.md)). Home Assistant **2026.11+** ships the built-in [Marketplace](https://www.home-assistant.io/integrations/marketplace/), which replaces HACS.
 
-### Option A — HACS (recommended)
+### Option A — Marketplace (Home Assistant 2026.11+, recommended)
+
+This repository is not in the default catalog yet, so add it once as a custom repository, then install:
+
+1. Open the [Marketplace repository link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=AKASGamingYT&repository=merkury-smart-home-assistant&category=integration), **or** go to **Settings → Marketplace → Add from link** and enter `AKASGamingYT/merkury-smart-home-assistant`
+2. Connect GitHub when prompted (required for custom repositories)
+3. On the repository page, select **Install**
+4. When setup opens (or later via **Settings → Devices & services → Add Integration → Merkury Smart** / the [config flow badge](https://my.home-assistant.io/redirect/config_flow_start/?domain=merkury_smart) above):
+   - Sign in with your **Merkury Smart email and password** (same as the app)
+   - Leave **brand** as **`geeni`** (required for Merkury Smart accounts on Pepper OS)
+   - Choose **Production** for the cloud environment
+
+A first install of this config-flow integration loads without a restart. After an **update**, restart when Home Assistant shows the repair.
+
+### Option B — HACS (Home Assistant before 2026.11)
 
 1. HACS → Integrations → ⋮ → **Custom repositories**
 2. Add `https://github.com/AKASGamingYT/merkury-smart-home-assistant` as type **Integration**
 3. Search **Merkury Smart**, install, and **restart Home Assistant**
-4. Settings → Devices & Services → **Add Integration** → **Merkury Smart**
-5. Sign in with your **Merkury Smart email and password** (same as the app)
-6. Leave **brand** as **`geeni`** (required for Merkury Smart accounts on Pepper OS)
-7. Choose **Production** for the cloud environment
+4. Continue from step 4 under Option A
 
-HACS uses [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases) for version numbers. The release tag (e.g. `v0.4.0`) matches `version` in `custom_components/merkury_smart/manifest.json` (without the `v` prefix), which is what Home Assistant shows under **Settings → Updates**.
+The [HACS repository badge](https://my.home-assistant.io/redirect/hacs_repository/?owner=AKASGamingYT&repository=merkury-smart-home-assistant&category=integration) opens HACS on older Home Assistant, and the Marketplace on 2026.11+.
 
-### Option B — Manual copy
+### Option C — Manual copy
 
 1. **Download** the [latest release](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases/latest) or clone this repository:
    ```bash
@@ -146,13 +172,16 @@ HACS uses [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-a
    config/custom_components/merkury_smart/
    ```
    Include `__init__.py`, `manifest.json`, `brand/`, `pepper_cloud/`, and the rest of the package.
-3. **Restart Home Assistant**, then add the integration as in steps 4–7 above.
+3. **Restart Home Assistant**, then add the integration as in Option A step 4.
 
 Home Assistant installs `httpx[http2]` automatically from `manifest.json` on first load.
 
-**Icons:** If the Merkury icon appears under **Integrations** but not in the HACS store or **Updates** list, your install is fine — see [docs/BRANDING.md](docs/BRANDING.md).
+Versions come from [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases). The release tag (e.g. `v0.4.4`) matches `version` in `custom_components/merkury_smart/manifest.json` (without the `v` prefix).
 
-### After setup
+**Icons:** After install, icons come from `custom_components/merkury_smart/brand/`. See [docs/BRANDING.md](docs/BRANDING.md) if a store/list view still shows a placeholder.
+<!-- ha-marketplace:exclude-end -->
+
+## After setup
 
 - Devices from your Merkury Smart account appear as **switch** (plugs) or **light** entities, plus a **Restart** button per device (cloud command; see [docs/PEPPER_CLOUD_API.md](docs/PEPPER_CLOUD_API.md)).
 - Use **Configure → Re-sync devices** on the integration card to refresh the device list.
@@ -182,9 +211,9 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PEPPER_CLOUD_API.md](
 
 | What | Where |
 | ---- | ----- |
-| Human-facing version | [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases) (`v0.4.0`, …) |
-| Home Assistant / HACS | `custom_components/merkury_smart/manifest.json` → `"version": "0.4.0"` (no `v`) |
-| Updates card in HA | Shown when HACS is installed and a newer **release** exists |
+| Human-facing version | [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases) (`v0.4.4`, …) |
+| Home Assistant / Marketplace / HACS | `custom_components/merkury_smart/manifest.json` → `"version": "0.4.4"` (no `v`) |
+| Updates card in HA | Shown when Marketplace or HACS finds a newer **release** |
 
 New versions are published as **GitHub Releases** (not tags alone). Pushing a tag matching `manifest.json` triggers the [release workflow](.github/workflows/release.yml), which publishes the matching section from [CHANGELOG.md](CHANGELOG.md) as the release notes.
 
@@ -213,7 +242,7 @@ This integration was reverse-engineered from the **Merkury Smart** Android app (
 | Decompiled **Pepper SDK** (Merkury Smart APK) | Endpoint paths, models, and SigV4 signing behavior |
 | [httpx](https://www.python-httpx.org/) / [h2](https://github.com/python-hyper/h2) | HTTP/2 client used by the integration |
 | [Home Assistant](https://www.home-assistant.io/) | Platform and [custom integration](https://developers.home-assistant.io/docs/creating_integration_file_structure/) APIs |
-| [HACS](https://hacs.xyz/) | Distribution and update discovery via GitHub Releases |
+| [HACS](https://hacs.xyz/) | Legacy distribution (pre-2026.11) and the shared default catalog |
 
 Related integrations that informed the approach: [eufy_security](https://github.com/fuatakgun/eufy_security) (app-style cloud mimic) and community Tuya/Pepper research threads.
 

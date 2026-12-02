@@ -4,15 +4,19 @@ Works with **Merkury Smart** and **Geeni** accounts on the Pepper OS cloud.
 
 ## Prerequisites
 
-- Home Assistant 2024.1+
+- Home Assistant 2024.1+ (Marketplace path needs **2026.11+**)
 - Merkury Smart (or Geeni) app account with at least one device paired
 - Devices visible in the mobile app
 
 ## Install
 
+**Marketplace (2026.11+):** open the [Marketplace repository link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=AKASGamingYT&repository=merkury-smart-home-assistant&category=integration), add as a custom repository if prompted, **Install**, then complete the Merkury Smart login (brand `geeni`, environment `production`).
+
+**Manual:**
+
 1. Copy `custom_components/merkury_smart` to `<HA config>/custom_components/merkury_smart`.
 2. Restart Home Assistant.
-3. **Settings → Devices & Services → Add Integration → Merkury Smart**.
+3. **Settings → Devices & services → Add Integration → Merkury Smart**.
 
 ## Configuration
 
