@@ -410,6 +410,26 @@ class PepperCloudClient:
             password=password,
         )
 
+    async def set_outlet_power(
+        self,
+        device_id: str,
+        index: int,
+        on: bool,
+        *,
+        email: str | None = None,
+        password: str | None = None,
+    ) -> None:
+        """Set one outlet on a multi-outlet device (0 = first outlet)."""
+        setting = CMD_POWER_ON if index == 0 else f"{CMD_POWER_ON}-{index}"
+        path = f"/account/devices/{device_id}/settings/{setting}"
+        await self._signed_request(
+            "PUT",
+            path,
+            json_body={"valueJson": "1" if on else "0"},
+            email=email,
+            password=password,
+        )
+
     async def restart_device(
         self,
         device_id: str,
