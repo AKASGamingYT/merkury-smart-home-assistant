@@ -62,6 +62,7 @@ Verified against a live Merkury Smart account:
 | Device | Model | Control |
 | ------ | ----- | ------- |
 | Smart plug | **MI-WW134-199W-B** | On/off via cloud `powerStateOn` |
+| Outlet extender (4-outlet) | **MI-WW138-199W** | Per-outlet on/off (`powerStateOn` / `powerStateOn-{n}`), Restart |
 | Light strip (indoor) | **MI-EW0200-999W** | On/off switch (light entity), Restart button |
 
 Storefront SKU for the same plug family is **`MI-WW134-199W`** (1-pack; also **`MI-WW334-199W`** / **`MI-WW434-199W`** multi-packs) — see [Compatibility](#compatibility). The strip above is listed there under storefront SKU **`MI-EW020-999W`**. Other Merkury / Geeni plugs, bulbs, and strips on the same Pepper cloud should discover automatically if they appear in the Merkury Smart app. Brightness/color control is planned; on/off works today for switches and lights.
@@ -179,7 +180,7 @@ The install badge at the top of this README opens HACS on older Home Assistant, 
 
 Home Assistant installs `httpx[http2]` automatically from `manifest.json` on first load.
 
-Versions come from [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases). The release tag (e.g. `v0.4.5`) matches `version` in `custom_components/merkury_smart/manifest.json` (without the `v` prefix).
+Versions come from [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases). The release tag (e.g. `v0.4.6`) matches `version` in `custom_components/merkury_smart/manifest.json` (without the `v` prefix).
 
 **Icons:** After install, icons come from `custom_components/merkury_smart/brand/`. See [docs/BRANDING.md](docs/BRANDING.md) if a store/list view still shows a placeholder.
 <!-- ha-marketplace:exclude-end -->
@@ -214,8 +215,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PEPPER_CLOUD_API.md](
 
 | What | Where |
 | ---- | ----- |
-| Human-facing version | [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases) (`v0.4.5`, …) |
-| Home Assistant / Marketplace / HACS | `custom_components/merkury_smart/manifest.json` → `"version": "0.4.5"` (no `v`) |
+| Human-facing version | [GitHub Releases](https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases) (`v0.4.6`, …) |
+| Home Assistant / Marketplace / HACS | `custom_components/merkury_smart/manifest.json` → `"version": "0.4.6"` (no `v`) |
 | Updates card in HA | Shown when Marketplace or HACS finds a newer **release** |
 
 New versions are published as **GitHub Releases** (not tags alone). Pushing a tag matching `manifest.json` triggers the [release workflow](.github/workflows/release.yml), which publishes the matching section from [CHANGELOG.md](CHANGELOG.md) as the release notes.

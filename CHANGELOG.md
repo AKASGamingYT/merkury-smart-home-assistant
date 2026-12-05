@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.6] - 2026-12-05
+
+### Added
+
+- Per-outlet on/off for multi-outlet strips (e.g. **MI-WW138-199W**): Outlet 1 keeps the existing switch unique_id; outlets 2+ get `…_outlet_{n}` switches via `powerStateOn` / `powerStateOn-{n}` (thanks [@spdweb](https://github.com/spdweb), #2 / #1).
+
 ## [0.4.5] - 2026-12-01
 
 ### Changed
@@ -123,6 +129,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial Pepper OS cloud integration: login, device discovery, switch/light on-off.
 
-[Unreleased]: https://github.com/AKASGamingYT/merkury-smart-home-assistant/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/AKASGamingYT/merkury-smart-home-assistant/compare/v0.4.6...HEAD
+[0.4.6]: https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases/tag/v0.4.6
 [0.4.1]: https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases/tag/v0.4.1
 [0.4.0]: https://github.com/AKASGamingYT/merkury-smart-home-assistant/releases/tag/v0.4.0
