@@ -34,6 +34,7 @@ class MerkuryCoordinator(DataUpdateCoordinator[dict[str, dict]]):
         self.entry = entry
         self.client = client
         self._pending_power: dict[str, tuple[bool, float]] = {}
+        self._pending_outlets: dict[tuple[str, int], tuple[bool, float]] = {}
 
     def _configured_device_ids(self) -> list[str]:
         return [device[CONF_DEVICE_ID] for device in get_entry_devices(self.entry)]
@@ -45,7 +46,7 @@ class MerkuryCoordinator(DataUpdateCoordinator[dict[str, dict]]):
         except Exception as err:  # noqa: BLE001
             _LOGGER.debug("Update failed: %s", err)
             raise UpdateFailed(str(err)) from err
-        return self._merge_polled_states(polled)
+        return self._apply_outlets(self._merge_polled_states(polled))
 
     def _merge_polled_states(self, polled: dict[str, dict]) -> dict[str, dict]:
         """Apply poll results while preserving recent local power commands."""
@@ -83,6 +84,62 @@ class MerkuryCoordinator(DataUpdateCoordinator[dict[str, dict]]):
             )
 
         return merged
+
+    def _apply_outlets(self, states: dict[str, dict]) -> dict[str, dict]:
+        """Attach per-outlet on/off states, keeping recent outlet commands."""
+
+        now = self.hass.loop.time()
+        result: dict[str, dict] = {}
+        for device_id, state in states.items():
+            state = dict(state)
+            raw = state.get("raw") or {}
+            switches = raw.get("switches") or []
+            outlets: dict[int, bool] = {}
+            for idx, sw in enumerate(switches):
+                value = sw.get("state") if isinstance(sw, dict) else None
+                try:
+                    outlets[idx] = bool(int(value or 0))
+                except (TypeError, ValueError):
+                    outlets[idx] = bool(value)
+            for (dev, idx), (expected, at) in list(self._pending_outlets.items()):
+                if dev != device_id:
+                    continue
+                if now - at > POWER_COMMAND_GRACE_SECONDS or outlets.get(idx) == expected:
+                    self._pending_outlets.pop((dev, idx), None)
+                    continue
+                outlets[idx] = expected
+            state["outlets"] = outlets
+            result[device_id] = state
+        return result
+
+    @callback
+    def _push_outlet_state(self, device_id: str, index: int, on: bool) -> None:
+        data = dict(self.data or {})
+        state = dict(data.get(device_id, {}))
+        outlets = dict(state.get("outlets") or {})
+        outlets[index] = on
+        state["outlets"] = outlets
+        data[device_id] = state
+        self.async_set_updated_data(data)
+
+    async def set_outlet_power(self, device_id: str, index: int, on: bool) -> None:
+        """Set one outlet (index 1+) with optimistic update, then reconcile."""
+
+        if index == 0:
+            await self.set_power(device_id, on)
+            return
+        _LOGGER.debug("set_outlet_power device_id=%s index=%s on=%s", device_id, index, on)
+        key = (device_id, index)
+        self._pending_outlets[key] = (on, self.hass.loop.time())
+        self._push_outlet_state(device_id, index, on)
+        try:
+            await self.client.set_outlet_power(device_id, index, on)
+        except Exception:
+            _LOGGER.exception("set_outlet_power failed for %s outlet %s", device_id, index)
+            self._pending_outlets.pop(key, None)
+            self.async_set_updated_data(self._apply_outlets(dict(self.data or {})))
+            raise
+        self.hass.async_create_task(self.async_request_refresh())
 
     @callback
     def _apply_power_state(self, device_id: str, on: bool) -> None:
