@@ -85,6 +85,15 @@ class MerkuryCloudClient:
             password=self.password,
         )
 
+    async def set_outlet_power(self, device_id: str, index: int, on: bool) -> None:
+        await self._client.set_outlet_power(
+            device_id,
+            index,
+            on,
+            email=self.username,
+            password=self.password,
+        )
+
     async def restart_device(self, device_id: str) -> bool:
         return await self._client.restart_device(
             device_id,
